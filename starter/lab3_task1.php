@@ -90,8 +90,9 @@ var_dump($x <=> $y);  // F: spaceship — what type? what value?
 // Run this code as written, then extend it as instructed below.
 
 $username = null;
+$intro  = "Welcome to the site!";
 $display  = $username ?? "Guest";
-echo "Welcome, $display<br>";
+echo "Welcome, $display<br>" . $intro . "<br>";
 
 // Chained null coalescing
 $config_val = null;
@@ -99,5 +100,12 @@ $env_val    = null;
 $default    = "system_default";
 $result     = $config_val ?? $env_val ?? $default;
 echo "Config: $result<br>";
+
+// Another chained example
+$user_pref = null;
+$site_pref = null;
+$global_pref = "dark_mode";
+$theme = $user_pref ?? $site_pref ?? $global_pref;
+echo "Theme: $theme<br>";
 
 // TODO: Add one more chained ?? example of your own and explain it in your report.
