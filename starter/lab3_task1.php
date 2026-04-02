@@ -3,11 +3,11 @@
  * ICS 2371 — Lab 3: Control Structures I
  * Task 1: Simple if and if-else — Warm-Up Exercises [5 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     Robin Wanyonyi
+ * @student    ENE212-0208/2023
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       03/04/2026
  */
 
 // ══════════════════════════════════════════════════════════════
@@ -31,7 +31,40 @@
 // Also check divisibility by 3, by 5, and by both 3 and 5 — one line each
 
 // TODO: Exercise B — your code here
+<?php
+$temperature = 39.2;
+echo $temperature . "<br>";
 
+if ($temperature >= 36.1 && $temperature <= 37.5) {
+  echo "Temperature: Normal" . "<br>";}
+if ($temperature > 37.5) {
+  echo "Temperature: Fever" . "<br>";} 
+if ($temperature < 36.1) {
+  echo "Temperature: Hypothermia Warning" . "<br>";}
+
+echo "<hr>";
+
+$temperature = 36.8;
+echo $temperature . "<br>";
+
+if ($temperature >= 36.1 && $temperature <= 37.5) {
+  echo "Temperature: Normal" . "<br>";}
+if ($temperature > 37.5) {
+  echo "Temperature: Fever" . "<br>";}
+if ($temperature < 36.1) {
+  echo "Temperature: Hypothermia Warning" . "<br>";}
+
+echo "<hr>";
+
+$temperature = 34.5;
+echo $temperature . "<br>";
+
+if ($temperature >= 36.1 && $temperature <= 37.5) {
+  echo "Temperature: Normal" . "<br>";}
+if ($temperature > 37.5) {
+  echo "Temperature: Fever" . "<br>";}
+if ($temperature < 36.1) {
+  echo "Temperature: Hypothermia Warning" . "<br>";}
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE C — Comparison Chain
