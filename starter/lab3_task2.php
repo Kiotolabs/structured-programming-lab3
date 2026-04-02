@@ -1,3 +1,18 @@
+/**
+ * ICS 2371 — Lab 3: Control Structures I
+ * Task 2: JKUAT Grade Classification System [8 marks]
+ *
+ * IMPORTANT: You must complete pseudocode AND flowchart in your PDF
+ * report BEFORE writing any code below. Marks are awarded for all
+ * three components: pseudocode, flowchart, and working code.
+ *
+ * @author     Robin Wanyonyi
+ * @student    ENE212-0208/2023
+ * @lab        Lab 3 of 14
+ * @unit       ICS 2371
+ * @date       03/04/2026
+ */
+
 <?php
 // ── Test Data Set A (change values to run other test sets) ─────────────────
 $name  = "SET E" . "<br>"; // student name
