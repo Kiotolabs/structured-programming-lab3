@@ -6,11 +6,11 @@
  * IMPORTANT: You must complete pseudocode AND flowchart in your PDF
  * report BEFORE writing any code below.
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     [Tim Kiplimo]
+ * @student    [ENE212-0063/2021]
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       [3/04/2026]
  */
 
 // ── Problem: Student Loan Eligibility System ───────────────────────────────
@@ -57,3 +57,60 @@ $previous_loan  = false;
 // Set C: enrolled=false, gpa=3.5, income=60000,   previous=true  → Not enrolled
 // Set D: enrolled=true,  gpa=2.5, income=600000,  previous=true  → Income fail
 // Set E: enrolled=true,  gpa=2.0, income=50000,   previous=true  → Full | Renewal
+
+// --- TEST DATA SETS ---
+// Set A: Expected "Partial 75% | New"
+//$enrolled = true; $gpa = 3.1; $income = 180000; $prev_loan = false;
+
+// Set B: Expected "GPA fail"
+//$enrolled = true; $gpa = 1.8; $income = 80000; $prev_loan = false;
+
+// Set C: Expected "Not enrolled"
+//$enrolled = false; $gpa = 3.5; $income = 60000; $prev_loan = true;
+
+// Set D: Expected "Income fail"
+// $enrolled = true; $gpa = 2.5; $income = 600000; $prev_loan = true;
+
+// Set E: Expected "Full | Renewal"
+$enrolled = true; $gpa = 2.0; $income = 50000; $prev_loan = true;
+
+
+echo "<h2>HELB Loan Eligibility Results</h2>";
+
+// OUTER CHECK — Enrollment
+if ($enrolled === true) {
+
+    // INNER CHECK 1 — GPA
+    if ($gpa >= 2.0) {
+
+        // INNER CHECK 2 — Household Income
+        if ($income < 100000) {
+            $loan_status = "Full loan";
+            $eligible = true;
+        } elseif ($income < 250000) {
+            $loan_status = "Partial 75%";
+            $eligible = true;
+        } elseif ($income < 500000) {
+            $loan_status = "Partial 50%";
+            $eligible = true;
+        } else {
+            $loan_status = "Not eligible — High income";
+            $eligible = false;
+        }
+
+        // TERNARY — Renewal vs New (Only if eligible)
+        if ($eligible) {
+            $app_type = ($prev_loan) ? "Renewal application" : "New application";
+            echo "<strong>Status: $loan_status | $app_type</strong>";
+        } else {
+            echo "<span style='color:orange;'>$loan_status</span>";
+        }
+
+    } else {
+        echo "<span style='color:red;'>Not eligible — GPA below minimum (GPA fail)</span>";
+    }
+
+} else {
+    echo "<span style='color:red;'>Not eligible — must be an active student (Not enrolled)</span>";
+}
+?>

@@ -3,11 +3,11 @@
  * ICS 2371 — Lab 3: Control Structures I
  * Task 1: Simple if and if-else — Warm-Up Exercises [5 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     [Tim Kiplimo]
+ * @student    [ENE212-0063/2021]
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       [3/04/2026]
  */
 
 // ══════════════════════════════════════════════════════════════
@@ -21,6 +21,19 @@
 // Test with: 36.8, 39.2, 34.5 — screenshot each
 
 // TODO: Exercise A — your code here
+// --- Exercise A: Temperature Alert System ---
+echo "<h3>Exercise A</h3>";
+$temperature = 34.5; // Change this value to 36.8 and 34.5 for your screenshots
+
+if ($temperature >= 36.1 && $temperature <= 37.5) {
+    echo "Normal<br>";
+}
+if ($temperature > 37.5) {
+    echo "Fever<br>";
+}
+if ($temperature < 36.1) {
+    echo "Hypothermia Warning<br>";
+}
 
 
 // ══════════════════════════════════════════════════════════════
@@ -31,7 +44,18 @@
 // Also check divisibility by 3, by 5, and by both 3 and 5 — one line each
 
 // TODO: Exercise B — your code here
+echo "<h3>Exercise B</h3>";
+$number = 47;
 
+if ($number % 2 == 0) {
+    echo "$number is EVEN<br>";
+} else {
+    echo "$number is ODD<br>";
+}
+// Additional checks
+echo ($number % 3 == 0) ? "$number is divisible by 3<br>" : "$number is NOT divisible by 3<br>";
+echo ($number % 5 == 0) ? "$number is divisible by 5<br>" : "$number is NOT divisible by 5<br>";
+echo ($number % 3 == 0 && $number % 5 == 0) ? "$number is divisible by both<br>" : "$number is NOT divisible by both<br>";
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE C — Comparison Chain
@@ -68,3 +92,9 @@ $result     = $config_val ?? $env_val ?? $default;
 echo "Config: $result<br>";
 
 // TODO: Add one more chained ?? example of your own and explain it in your report.
+$user_color = null;
+$session_color = null;
+$theme_default = "dark-mode";
+$final_theme = $user_color ?? $session_color ?? $theme_default;
+echo "Active Theme: $final_theme<br>";
+?>
