@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ICS 2371 — Lab 3: Control Structures I
  * Task 4: Nested Conditions — Loan Eligibility Checker [6 marks]
@@ -6,11 +7,11 @@
  * IMPORTANT: You must complete pseudocode AND flowchart in your PDF
  * report BEFORE writing any code below.
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     Bramuel Barack Kuloba
+ * @student    ENE212-0150/2023
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       4/3/26
  */
 
 // ── Problem: Student Loan Eligibility System ───────────────────────────────
@@ -39,17 +40,45 @@
 
 // ── Test data (change to test all branches) ───────────────────────────────
 $enrolled       = true;
-$gpa            = 3.1;
-$annual_income  = 180000;
-$previous_loan  = false;
+$gpa            = 2.0;
+$annual_income  = 50000;
+$previous_loan  = true;
 
 // ── STEP 1: Outer enrollment check ────────────────────────────────────────
 // TODO: nested if structure implementing all rules above
+if (!$enrolled) {
+    $decision = "Not eligible — must be an active student";
+} else {
+    if ($gpa < 2.0) {
+        $decision = "Not eligible — GPA below minimum (2.0)";
+    } else {
+        if ($annual_income < 100000) {
+            $decision = "Eligible — Full loan award";
+        } elseif ($annual_income < 250000) {
+            $decision = "Eligible — Partial loan (75%)";
+        } elseif ($annual_income < 500000) {
+            $decision = "Eligible — Partial loan (50%)";
+        } else {
+            $decision = "Not eligible — household income exceeds threshold";
+        }
+
+
+        if (str_contains($decision, "Eligible")) {
+            $decision .= $previous_loan ? " | Renewal application" : " | New application";
+        }
+    }
+}
 
 
 // ── STEP 2: Display result ────────────────────────────────────────────────
 // TODO: output formatted result showing all input values and the decision
-
+echo "Student Loan Eligibility Checker<br>";
+echo "--------------------------------<br>";
+echo "Enrolled       : " . ($enrolled ? "Yes" : "No") . "<br>";
+echo "GPA            : $gpa<br>";
+echo "Annual Income  : KES $annual_income<br>";
+echo "Previous Loan  : " . ($previous_loan ? "Yes" : "No") . "<br>";
+echo "Decision       : $decision<br>";
 
 // ── Required Test Data Sets — screenshot each ─────────────────────────────
 // Set A: enrolled=true,  gpa=3.1, income=180000,  previous=false → Partial 75%

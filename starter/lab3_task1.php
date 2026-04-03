@@ -1,13 +1,14 @@
 <?php
+
 /**
  * ICS 2371 — Lab 3: Control Structures I
  * Task 1: Simple if and if-else — Warm-Up Exercises [5 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     Bramuel Barack Kuloba
+ * @student    ENE212-0150/2023
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       4/3/26
  */
 
 // ══════════════════════════════════════════════════════════════
@@ -22,7 +23,17 @@
 
 // TODO: Exercise A — your code here
 
+$temperature = 36.8;
 
+if ($temperature >= 36.1 && $temperature < 37.5) {
+    echo "Normal temperature<br>";
+}
+if ($temperature > 37.5) {
+    echo "Fever<br>";
+}
+if ($temperature < 36.1) {
+    echo "Hypothermia Warning<br>";
+}
 // ══════════════════════════════════════════════════════════════
 // EXERCISE B — Even or Odd
 // ══════════════════════════════════════════════════════════════
@@ -31,6 +42,21 @@
 // Also check divisibility by 3, by 5, and by both 3 and 5 — one line each
 
 // TODO: Exercise B — your code here
+$number = 47;
+if (($number % 2) == 0) {
+    echo $number . " is EVEN";
+} else {
+    echo $number . "is ODD";
+}
+if (($number % 3) == 0) {
+    echo $number . "divisble by 3";
+}
+if (($number % 5) == 0) {
+    echo $number . "divisble by 5";
+}
+if ((($number % 5) == 0) && ($number % 3)) {
+    echo $number . "divisble by 3";
+}
 
 
 // ══════════════════════════════════════════════════════════════
@@ -38,15 +64,17 @@
 // ══════════════════════════════════════════════════════════════
 // Run this code EXACTLY as written.
 // Record all six outputs in your report and explain each result.
+echo "<hr>";
+$x = 10;
+$y = "10";
+$z = 10.0;
 
-$x = 10; $y = "10"; $z = 10.0;
-
-var_dump($x == $y);   // A: ?
-var_dump($x === $y);  // B: ?
-var_dump($x == $z);   // C: ?
-var_dump($x === $z);  // D: ?
-var_dump($y === $z);  // E: ?
-var_dump($x <=> $y);  // F: spaceship — what type? what value?
+var_dump($x == $y) . "<br>";   // A: ?
+var_dump($x === $y) . "<br>";  // B: ?
+var_dump($x == $z) . "<br>";   // C: ?
+var_dump($x === $z) . "<br>";  // D: ?
+var_dump($y === $z) . "<br>";  // E: ?
+var_dump($x <=> $y) . "<br>";  // F: spaceship — what type? what value? -->
 
 // Your explanation of each result goes in your PDF report (not here).
 
@@ -55,7 +83,7 @@ var_dump($x <=> $y);  // F: spaceship — what type? what value?
 // EXERCISE D — Null & Default Values
 // ══════════════════════════════════════════════════════════════
 // Run this code as written, then extend it as instructed below.
-
+echo "<hr>";
 $username = null;
 $display  = $username ?? "Guest";
 echo "Welcome, $display<br>";
@@ -68,3 +96,8 @@ $result     = $config_val ?? $env_val ?? $default;
 echo "Config: $result<br>";
 
 // TODO: Add one more chained ?? example of your own and explain it in your report.
+$class_attendance = null;
+$class_default = "Average";
+$class_performance = "Poor";
+$resultclass = $class_performance ?? $class_attendance ?? $class_default;
+echo "Perfomance: $resultclass<br>";
