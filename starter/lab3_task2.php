@@ -1,3 +1,4 @@
+<?php
 /**
  * ICS 2371 — Lab 3: Control Structures I
  * Task 2: JKUAT Grade Classification System [8 marks]
@@ -13,7 +14,6 @@
  * @date       03/04/2026
  */
 
-<?php
 // ── Test Data Set A (change values to run other test sets) ─────────────────
 $name  = "SET E" . "<br>"; // student name
 echo $name . "<br>";
