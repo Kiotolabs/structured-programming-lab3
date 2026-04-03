@@ -13,7 +13,6 @@
  * @date       [Date completed]
  */
 
-<?php
 
 
 echo "<h3>Task 4: HELB Loan Eligibility Checker</h3>";

@@ -14,8 +14,6 @@
  * @date       [Date completed]
  */
 
-<?php
-
 
 echo "<h3>Task 2: Grade Classification System</h3>";
 

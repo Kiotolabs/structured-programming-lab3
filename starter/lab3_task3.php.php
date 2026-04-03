@@ -10,8 +10,6 @@
  * @date       [Date completed]
  */
 
-<?php
-
 
 // ==========================================
 // EXERCISE A — Day of Week Classifier

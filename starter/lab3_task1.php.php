@@ -9,10 +9,6 @@
  * @unit       ICS 2371
  * @date       [Date completed]
  */
-
-<?php
-
-
 // ==========================================
 // EXERCISE A — Temperature Alert System
 // ==========================================
