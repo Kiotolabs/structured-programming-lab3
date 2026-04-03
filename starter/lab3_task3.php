@@ -15,33 +15,45 @@
 // EXERCISE A — Day of Week Classifier
 // ══════════════════════════════════════════════════════════════
 
-$day = 3; // change this to test all cases
+// ══════════════════════════════════════════════════════════════
+// EXERCISE A — Day of Week Classifier
+// ══════════════════════════════════════════════════════════════
+
+$day = 1; // change this to test all cases
+$day = 2;
+$day = 3;
+$day = 4; 
+$day = 5;
+$day = 6; 
+$day = 7;
 
 // TODO: switch-case for day classifier
-switch ($day) {
-    case 1:
-        echo "Monday — Lecture day\n";
-        break;
-    case 2:
-        echo "Tuesday — Lecture day\n";
-        break;
-    case 3:
-        echo "Wednesday — Lecture day\n";
-        break;
-    case 4:
-        echo "Thursday — Lecture day\n";
-        break;
-    case 5:
-        echo "Friday — Lecture day\n";
-        break;
-    case 6:
-        echo "Saturday — Weekend\n";
-        break;
-    case 7:
-        echo "Sunday — Weekend\n";
-        break;
-    default:
-        echo "Invalid day. Please enter a number between 1 and 7.\n";
+for ($day = 1; $day <= 7; $day++) {
+    switch ($day) {
+        case 1:
+            echo "Monday — Lecture day\n" . "<br>";
+            break;
+        case 2:
+            echo "Tuesday — Lecture day\n" . "<br>";
+            break;
+        case 3:
+            echo "Wednesday — Lecture day\n" . "<br>";
+            break;
+        case 4:
+            echo "Thursday — Lecture day\n" . "<br>";
+            break;
+        case 5:
+            echo "Friday — Lecture day\n" . "<br>";
+            break;
+        case 6:
+            echo "Saturday — Weekend\n" . "<br>";
+            break;
+        case 7:
+            echo "Sunday — Weekend\n" . "<br>";
+            break;
+        default:
+            echo "Invalid day. Please enter a number between 1 and 7.\n";
+    }
 }
 
 echo "<hr>";    
