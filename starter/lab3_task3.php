@@ -3,11 +3,11 @@
  * ICS 2371 — Lab 3: Control Structures I
  * Task 3: switch-case and match Expression [6 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     [Joseph Mwaura]
+ * @student    [ENE212-0149/2023]
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       [07-04-2026]
  */
 
 // ══════════════════════════════════════════════════════════════
@@ -22,6 +22,21 @@
 $day = 3; // change this to test all cases
 
 // TODO: switch-case for day classifier
+$day = 3; 
+
+echo "<h3>Exercise A: Day Classifier</h3>";
+switch ($day) {
+    case 1: echo "Monday — Lecture day"; break;
+    case 2: echo "Tuesday — Lecture day"; break;
+    case 3: echo "Wednesday — Lecture day"; break;
+    case 4: echo "Thursday — Lecture day"; break;
+    case 5: echo "Friday — Lecture day"; break;
+    case 6:
+    case 7: echo "Weekend"; break;
+    default: echo "Invalid day number"; break;
+}
+
+echo "<hr>";
 
 
 // ══════════════════════════════════════════════════════════════
@@ -41,6 +56,22 @@ $status_code = 404;
 
 // TODO: switch-case for HTTP status
 
+$status_code = 404;
+
+echo "<h3>Exercise B: HTTP Status (Switch)</h3>";
+switch ($status_code) {
+    case 200: echo "200: OK — request succeeded"; break;
+    case 301: echo "301: Moved Permanently — resource relocated"; break;
+    case 400: echo "400: Bad Request — client error"; break;
+    case 401: echo "401: Unauthorized — authentication required"; break;
+    case 403: echo "403: Forbidden — access denied"; break;
+    case 404: echo "404: Not Found — resource missing"; break;
+    case 500: echo "500: Internal Server Error — server fault"; break;
+    default:  echo "Unknown status code"; break;
+}
+
+echo "<hr>";
+
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE C — PHP 8 match Expression
@@ -50,6 +81,21 @@ $status_code = 404;
 // Observe the difference in syntax and behaviour.
 
 // TODO: match expression for HTTP status — same logic as Exercise B
+
+echo "<h3>Exercise C: HTTP Status (Match)</h3>";
+
+$message = match ($status_code) {
+    200 => "200: OK — request succeeded",
+    301 => "301: Moved Permanently — resource relocated",
+    400 => "400: Bad Request — client error",
+    401 => "401: Unauthorized — authentication required",
+    403 => "403: Forbidden — access denied",
+    404 => "404: Not Found — resource missing",
+    500 => "500: Internal Server Error — server fault",
+    default => "Unknown status code",
+};
+
+echo $message;
 
 
 // ══════════════════════════════════════════════════════════════
