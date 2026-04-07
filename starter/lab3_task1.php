@@ -3,11 +3,11 @@
  * ICS 2371 — Lab 3: Control Structures I
  * Task 1: Simple if and if-else — Warm-Up Exercises [5 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     [Joseph Mwaura Thuo]
+ * @student    [ENE212-0149/2023]
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       [7-04-2026]
  */
 
 // ══════════════════════════════════════════════════════════════
@@ -21,7 +21,26 @@
 // Test with: 36.8, 39.2, 34.5 — screenshot each
 
 // TODO: Exercise A — your code here
+     
+echo "<h1>Lab 3 - Task 1</h1>";
 
+// --- EXERCISE A: Temperature Alert System ---
+echo "<h2>Exercise A</h2>";
+$temperature = 39.2; // Test with 36.8, 39.2, 34.5
+
+echo "Current Temp: $temperature °C<br>";
+
+if ($temperature >= 36.1 && $temperature <= 37.5) {
+    echo "Status: Normal<br>";
+}
+if ($temperature > 37.5) {
+    echo "Status: Fever<br>";
+}
+if ($temperature < 36.1) {
+    echo "Status: Hypothermia Warning<br>";
+}
+
+echo "<hr>";
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE B — Even or Odd
@@ -32,6 +51,22 @@
 
 // TODO: Exercise B — your code here
 
+// --- EXERCISE B: Even or Odd ---
+echo "<h2>Exercise B</h2>";
+$number = 47;
+
+if ($number % 2 == 0) {
+    echo "$number is EVEN<br>";
+} else {
+    echo "$number is ODD<br>";
+}
+
+// Divisibility checks
+if ($number % 3 == 0) { echo "$number is divisible by 3<br>"; } else { echo "$number is NOT divisible by 3<br>"; }
+if ($number % 5 == 0) { echo "$number is divisible by 5<br>"; } else { echo "$number is NOT divisible by 5<br>"; }
+if ($number % 3 == 0 && $number % 5 == 0) { echo "$number is divisible by BOTH 3 and 5<br>"; } else { echo "$number is NOT divisible by both<br>"; }
+
+echo "<hr>";
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE C — Comparison Chain
@@ -68,3 +103,9 @@ $result     = $config_val ?? $env_val ?? $default;
 echo "Config: $result<br>";
 
 // TODO: Add one more chained ?? example of your own and explain it in your report.
+$user_upload = null;
+$avatar_link = "cool_avatar.png";
+$placeholder = "no_image.jpg";
+
+$final_image = $user_upload ?? $avatar_link ?? $placeholder;
+echo "Profile Picture selected: $final_image<br>";
