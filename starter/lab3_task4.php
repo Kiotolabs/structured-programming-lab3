@@ -6,11 +6,11 @@
  * IMPORTANT: You must complete pseudocode AND flowchart in your PDF
  * report BEFORE writing any code below.
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     Johnray Mwendwa
+ * @student    ENE212-0070/2022
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       06/04/2026
  */
 
 // ── Problem: Student Loan Eligibility System ───────────────────────────────
@@ -39,17 +39,39 @@
 
 // ── Test data (change to test all branches) ───────────────────────────────
 $enrolled       = true;
-$gpa            = 3.1;
-$annual_income  = 180000;
-$previous_loan  = false;
+$gpa            = 2.0;
+$annual_income  = 50000;
+$previous_loan  = true;
+$decision        = ""; // to store final decision message
 
 // ── STEP 1: Outer enrollment check ────────────────────────────────────────
 // TODO: nested if structure implementing all rules above
-
+if (!$enrolled) {
+    $decision = "Not eligible — must be an active student";
+} else {
+    if ($gpa < 2.0) {
+        $decision = "Not eligible — GPA below minimum (2.0)";
+    } else {
+        if ($annual_income < 100000) {
+            $decision = "Eligible — Full loan award";
+        } elseif ($annual_income < 250000) {
+            $decision = "Eligible — Partial loan (75%)";
+        } elseif ($annual_income < 500000) {
+            $decision = "Eligible — Partial loan (50%)";
+        } else {
+            $decision = "Not eligible — household income exceeds threshold";
+        }
+    }
+}
 
 // ── STEP 2: Display result ────────────────────────────────────────────────
 // TODO: output formatted result showing all input values and the decision
-
+echo "Loan Application Result:\n";
+echo "Enrolled: " . ($enrolled ? "Yes" : "No") . "\n";
+echo "GPA: " . $gpa . "\n";
+echo "Annual Income: " . $annual_income . "\n";
+echo "Previous Loan: " . ($previous_loan ? "Yes" : "No") . "\n";
+echo "Decision: " . $decision . "\n";
 
 // ── Required Test Data Sets — screenshot each ─────────────────────────────
 // Set A: enrolled=true,  gpa=3.1, income=180000,  previous=false → Partial 75%
