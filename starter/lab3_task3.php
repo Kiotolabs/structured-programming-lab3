@@ -3,11 +3,11 @@
  * ICS 2371 — Lab 3: Control Structures I
  * Task 3: switch-case and match Expression [6 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     [Michelle Muthoni Mwangi]
+ * @student    [ENE212-0064/2023]
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       [08/04/2026]
  */
 
 // ══════════════════════════════════════════════════════════════
@@ -21,7 +21,31 @@
 
 $day = 3; // change this to test all cases
 
-// TODO: switch-case for day classifier
+// Exercise A: switch-case for day classifier
+switch ($day) {
+    case 1:
+        echo "Monday — Lecture day<br>";
+        break;
+    case 2:
+        echo "Tuesday — Lecture day<br>";
+        break;
+    case 3:
+        echo "Wednesday — Lecture day<br>";
+        break;
+    case 4:
+        echo "Thursday — Lecture day<br>";
+        break;
+    case 5:
+        echo "Friday — Lecture day<br>";
+        break;
+    case 6:
+    case 7:
+        echo "Weekend<br>";
+        break;
+    default:
+        echo "Invalid day (must be 1–7)<br>";
+        break;
+}
 
 
 // ══════════════════════════════════════════════════════════════
@@ -39,15 +63,54 @@ $day = 3; // change this to test all cases
 
 $status_code = 404;
 
-// TODO: switch-case for HTTP status
+// switch-case implementation
+switch ($status_code) {
+    case 200:
+        $explain = "OK — request succeeded";
+        break;
+    case 301:
+        $explain = "Moved Permanently — resource relocated";
+        break;
+    case 400:
+        $explain = "Bad Request — client error";
+        break;
+    case 401:
+        $explain = "Unauthorized — authentication required";
+        break;
+    case 403:
+        $explain = "Forbidden — access denied";
+        break;
+    case 404:
+        $explain = "Not Found — resource missing";
+        break;
+    case 500:
+        $explain = "Internal Server Error — server fault";
+        break;
+    default:
+        $explain = "Unknown status code";
+        break;
+}
+
+echo "Switch: $status_code -> $explain<br>";
 
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE C — PHP 8 match Expression
 // ══════════════════════════════════════════════════════════════
-// Rewrite Exercise B using PHP 8 match instead of switch-case.
-// Note: match uses STRICT comparison (===). No break needed.
-// Observe the difference in syntax and behaviour.
+// Rewrite Exercise B using match (strict comparison)
+
+$explain_match = match ($status_code) {
+    200 => "OK — request succeeded",
+    301 => "Moved Permanently — resource relocated",
+    400 => "Bad Request — client error",
+    401 => "Unauthorized — authentication required",
+    403 => "Forbidden — access denied",
+    404 => "Not Found — resource missing",
+    500 => "Internal Server Error — server fault",
+    default => "Unknown status code",
+};
+
+echo "Match: $status_code -> $explain_match<br>";
 
 // TODO: match expression for HTTP status — same logic as Exercise B
 

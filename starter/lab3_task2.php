@@ -7,60 +7,83 @@
  * report BEFORE writing any code below. Marks are awarded for all
  * three components: pseudocode, flowchart, and working code.
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     [Michelle Muthoni Mwangi]
+ * @student    [ENE212-0064/2023]
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       [08/04/2026]
  */
 
-// ── Test Data Set A (change values to run other test sets) ─────────────────
-$name  = "Your Name";
-$cat1  = 8;  // out of 10
-$cat2  = 7;  // out of 10
-$cat3  = 9;  // out of 10
-$cat4  = 6;  // out of 10
-$exam  = 52; // out of 60
+// ── Test Data Sets (A–E) 
+$testSets = [
+    'Set A' => [
+        'name' => 'Michelle Muthoni Mwangi',
+        'cat1' => 8, 'cat2' => 7, 'cat3' => 9, 'cat4' => 6, 'exam' => 52
+    ],
+    'Set B' => [
+        'name' => 'Michelle Muthoni Mwangi',
+        'cat1' => 9, 'cat2' => 8, 'cat3' => 0, 'cat4' => 9, 'exam' => 55
+    ],
+    'Set C' => [
+        'name' => 'Michelle Muthoni Mwangi',
+        'cat1' => 0, 'cat2' => 0, 'cat3' => 7, 'cat4' => 0, 'exam' => 48
+    ],
+    'Set D' => [
+        'name' => 'Michelle Muthoni Mwangi',
+        'cat1' => 5, 'cat2' => 4, 'cat3' => 6, 'cat4' => 3, 'exam' => 22
+    ],
+    'Set E' => [
+        'name' => 'Michelle Muthoni Mwangi',
+        'cat1' => 0, 'cat2' => 0, 'cat3' => 0, 'cat4' => 0, 'exam' => 15
+    ],
+];
 
-// ── Grade Rules (implement using if-elseif-else, ordered highest first) ────
-// A  (Distinction):    Total >= 70
-// B+ (Credit Upper):   Total >= 65
-// B  (Credit Lower):   Total >= 60
-// C+ (Pass Upper):     Total >= 55
-// C  (Pass Lower):     Total >= 50
-// D  (Marginal Pass):  Total >= 40
-// E  (Fail):           Total <  40
+function generate_report($label, $name, $cat1, $cat2, $cat3, $cat4, $exam) {
+    // STEP 1
+    $total = $cat1 + $cat2 + $cat3 + $cat4 + $exam;
 
-// ── Eligibility Rule (implement using nested if) ───────────────────────────
-// Must have attended at least 3 of 4 CATs (CAT score > 0 counts as attended)
-// AND exam score >= 20
-// Otherwise: "DISQUALIFIED — Exam conditions not met"
+    // STEP 2
+    $cats_attended = 0;
+    foreach ([$cat1, $cat2, $cat3, $cat4] as $cat) {
+        if ($cat > 0) $cats_attended++;
+    }
 
-// ── Supplementary Rule (implement using ternary) ──────────────────────────
-// If grade is D: "Eligible for Supplementary Exam"
-// Otherwise:     "Not eligible for supplementary"
+    // STEP 3
+    if ($cats_attended >= 3 && $exam >= 20) {
+        $eligibility = 'ELIGIBLE';
 
-// ── STEP 1: Compute total ─────────────────────────────────────────────────
-// TODO: compute $total
+        if ($total >= 70) { $grade = 'A'; $remark = 'Distinction'; }
+        elseif ($total >= 65) { $grade = 'B+'; $remark = 'Credit Upper'; }
+        elseif ($total >= 60) { $grade = 'B'; $remark = 'Credit Lower'; }
+        elseif ($total >= 55) { $grade = 'C+'; $remark = 'Pass Upper'; }
+        elseif ($total >= 50) { $grade = 'C'; $remark = 'Pass Lower'; }
+        elseif ($total >= 40) { $grade = 'D'; $remark = 'Marginal Pass'; }
+        else { $grade = 'E'; $remark = 'Fail'; }
 
+        $supplementary = ($grade === 'D') ? 'Eligible for Supplementary Exam' : 'Not eligible for supplementary';
 
-// ── STEP 2: Count CATs attended ───────────────────────────────────────────
-// TODO: compute $cats_attended (each CAT > 0 counts as attended)
+    } else {
+        $eligibility = 'DISQUALIFIED — Exam conditions not met';
+        $grade = 'N/A';
+        $remark = 'DISQUALIFIED';
+        $supplementary = 'Not eligible for supplementary';
+    }
 
+    // STEP 4: Output
+    echo "<hr><h3>$label</h3>";
+    echo "<strong>Name:</strong> $name<br>";
+    echo "<strong>CAT1:</strong> $cat1 &nbsp; <strong>CAT2:</strong> $cat2 &nbsp; <strong>CAT3:</strong> $cat3 &nbsp; <strong>CAT4:</strong> $cat4<br>";
+    echo "<strong>Exam:</strong> $exam<br>";
+    echo "<strong>Total:</strong> $total<br>";
+    echo "<strong>CATs attended:</strong> $cats_attended<br>";
+    echo "<strong>Eligibility:</strong> $eligibility<br>";
+    echo "<strong>Grade:</strong> $grade<br>";
+    echo "<strong>Remark:</strong> $remark<br>";
+    echo "<strong>Supplementary:</strong> $supplementary<br>";
+}
 
-// ── STEP 3: Eligibility check (nested if) ─────────────────────────────────
-// TODO: nested if — eligibility → grade classification → supplementary ternary
-
-
-// ── STEP 4: Display formatted HTML report card ────────────────────────────
-// TODO: output a clear, formatted report card showing:
-//       student name, each CAT score, exam score, total,
-//       cats attended, eligibility status, grade, remark, supplementary status
-
-
-// ── Required Test Data Sets — screenshot each ─────────────────────────────
-// Set A: cat1=8, cat2=7, cat3=9, cat4=6,  exam=52  → expect grade B
-// Set B: cat1=9, cat2=8, cat3=0, cat4=9,  exam=55  → expect grade A (check cats_attended)
-// Set C: cat1=0, cat2=0, cat3=7, cat4=0,  exam=48  → expect DISQUALIFIED
-// Set D: cat1=5, cat2=4, cat3=6, cat4=3,  exam=22  → expect grade D + supp eligible
-// Set E: cat1=0, cat2=0, cat3=0, cat4=0,  exam=15  → expect DISQUALIFIED
+// Run reports for all test sets
+foreach ($testSets as $label => $data) {
+    generate_report($label, $data['name'], $data['cat1'], $data['cat2'], $data['cat3'], $data['cat4'], $data['exam']);
+}
+?>

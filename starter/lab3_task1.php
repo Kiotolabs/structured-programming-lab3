@@ -3,11 +3,11 @@
  * ICS 2371 — Lab 3: Control Structures I
  * Task 1: Simple if and if-else — Warm-Up Exercises [5 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     [Michelle Muthoni Mwangi]
+ * @student    [ENE212-0064/2023]
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       [08/04/2026]
  */
 
 // ══════════════════════════════════════════════════════════════
@@ -20,7 +20,20 @@
 //   "Hypothermia Warning" if temp < 36.1
 // Test with: 36.8, 39.2, 34.5 — screenshot each
 
-// TODO: Exercise A — your code here
+// Exercise A implementation
+$temperature = 39.2;
+
+if ($temperature >= 36.1 && $temperature <= 37.5) {
+    echo "Normal<br>";
+}
+
+if ($temperature > 37.5) {
+    echo "Fever<br>";
+}
+
+if ($temperature < 36.1) {
+    echo "Hypothermia Warning<br>";
+}
 
 
 // ══════════════════════════════════════════════════════════════
@@ -30,7 +43,20 @@
 // Use if-else to print "$number is EVEN" or "$number is ODD"
 // Also check divisibility by 3, by 5, and by both 3 and 5 — one line each
 
-// TODO: Exercise B — your code here
+// Exercise B implementation
+$number = 47;
+
+// Even or Odd
+if ($number % 2 === 0) {
+    echo "$number is EVEN<br>";
+} else {
+    echo "$number is ODD<br>";
+}
+
+// Divisibility checks 
+echo ($number % 3 === 0) ? "$number is divisible by 3<br>" : "$number is not divisible by 3<br>";
+echo ($number % 5 === 0) ? "$number is divisible by 5<br>" : "$number is not divisible by 5<br>";
+echo ($number % 3 === 0 && $number % 5 === 0) ? "$number is divisible by both 3 and 5<br>" : "$number is not divisible by both 3 and 5<br>";
 
 
 // ══════════════════════════════════════════════════════════════
@@ -66,5 +92,12 @@ $env_val    = null;
 $default    = "system_default";
 $result     = $config_val ?? $env_val ?? $default;
 echo "Config: $result<br>";
+
+// Additional chained null coalescing example
+$user_pref   = null;           // user has not set a preference
+$system_pref = "dark";       // system-wide preference
+$fallback    = "light";      // ultimate fallback
+$theme       = $user_pref ?? $system_pref ?? $fallback;
+echo "Theme: $theme<br>";
 
 // TODO: Add one more chained ?? example of your own and explain it in your report.

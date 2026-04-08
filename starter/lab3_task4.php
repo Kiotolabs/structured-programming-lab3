@@ -6,11 +6,11 @@
  * IMPORTANT: You must complete pseudocode AND flowchart in your PDF
  * report BEFORE writing any code below.
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     [Michelle Muthoni Mwangi]
+ * @student    [ENE212-0064/2023]
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       [8/04/2026]
  */
 
 // ── Problem: Student Loan Eligibility System ───────────────────────────────
@@ -37,23 +37,64 @@
 //   $previous_loan = true/false
 //   If eligible: use ternary to append "| Renewal application" or "| New application"
 
-// ── Test data (change to test all branches) ───────────────────────────────
-$enrolled       = true;
-$gpa            = 3.1;
-$annual_income  = 180000;
-$previous_loan  = false;
+// ── Test data sets A–E and runner ────────────────────────────────────────
+$testSets = [
+    'Set A' => [
+        'enrolled' => true, 'gpa' => 3.1, 'annual_income' => 180000, 'previous_loan' => false
+    ],
+    'Set B' => [
+        'enrolled' => true, 'gpa' => 1.8, 'annual_income' => 80000, 'previous_loan' => false
+    ],
+    'Set C' => [
+        'enrolled' => false, 'gpa' => 3.5, 'annual_income' => 60000, 'previous_loan' => true
+    ],
+    'Set D' => [
+        'enrolled' => true, 'gpa' => 2.5, 'annual_income' => 600000, 'previous_loan' => true
+    ],
+    'Set E' => [
+        'enrolled' => true, 'gpa' => 2.0, 'annual_income' => 50000, 'previous_loan' => true
+    ],
+];
 
-// ── STEP 1: Outer enrollment check ────────────────────────────────────────
-// TODO: nested if structure implementing all rules above
+function evaluate_set($label, $data) {
+    $enrolled = $data['enrolled'];
+    $gpa = $data['gpa'];
+    $annual_income = $data['annual_income'];
+    $previous_loan = $data['previous_loan'];
 
+    // decision logic
+    $decision = '';
+    if (!$enrolled) {
+        $decision = 'Not eligible — must be an active student';
+    } else {
+        if ($gpa < 2.0) {
+            $decision = 'Not eligible — GPA below minimum (2.0)';
+        } else {
+            if ($annual_income < 100000) {
+                $decision = 'Eligible — Full loan award';
+            } elseif ($annual_income < 250000) {
+                $decision = 'Eligible — Partial loan (75%)';
+            } elseif ($annual_income < 500000) {
+                $decision = 'Eligible — Partial loan (50%)';
+            } else {
+                $decision = 'Not eligible — household income exceeds threshold';
+            }
 
-// ── STEP 2: Display result ────────────────────────────────────────────────
-// TODO: output formatted result showing all input values and the decision
+            if (strpos($decision, 'Eligible') === 0) {
+                $decision .= ($previous_loan ? ' | Renewal application' : ' | New application');
+            }
+        }
+    }
 
+    // output
+    echo "<hr><h3>$label</h3>";
+    echo "<strong>Enrolled:</strong> " . ($enrolled ? 'Yes' : 'No') . "<br>";
+    echo "<strong>GPA:</strong> $gpa<br>";
+    echo "<strong>Annual Income:</strong> KES $annual_income<br>";
+    echo "<strong>Previous Loan:</strong> " . ($previous_loan ? 'Yes' : 'No') . "<br>";
+    echo "<strong>Decision:</strong> $decision<br>";
+}
 
-// ── Required Test Data Sets — screenshot each ─────────────────────────────
-// Set A: enrolled=true,  gpa=3.1, income=180000,  previous=false → Partial 75%
-// Set B: enrolled=true,  gpa=1.8, income=80000,   previous=false → GPA fail
-// Set C: enrolled=false, gpa=3.5, income=60000,   previous=true  → Not enrolled
-// Set D: enrolled=true,  gpa=2.5, income=600000,  previous=true  → Income fail
-// Set E: enrolled=true,  gpa=2.0, income=50000,   previous=true  → Full | Renewal
+foreach ($testSets as $label => $data) {
+    evaluate_set($label, $data);
+}
