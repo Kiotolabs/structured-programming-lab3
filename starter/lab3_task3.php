@@ -121,3 +121,4 @@ echo "<<hr>";
 // 1. What is the key difference between switch (==) and match (===)?
 // 2. Give one example where this difference changes the output.
 // 3. When would you prefer switch over match, and why?
+?>
