@@ -6,11 +6,11 @@
  * IMPORTANT: You must complete pseudocode AND flowchart in your PDF
  * report BEFORE writing any code below.
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     BRANICE NAFULA
+ * @student    ENE212-0088/2023
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       7TH APRIL 2026
  */
 
 // ── Problem: Student Loan Eligibility System ───────────────────────────────
@@ -57,3 +57,33 @@ $previous_loan  = false;
 // Set C: enrolled=false, gpa=3.5, income=60000,   previous=true  → Not enrolled
 // Set D: enrolled=true,  gpa=2.5, income=600000,  previous=true  → Income fail
 // Set E: enrolled=true,  gpa=2.0, income=50000,   previous=true  → Full | Renewal
+<?php
+echo "<h2>HELB Loan Eligibility Checker</h2>";
+$enrolled = true;
+$gpa = 3.1;
+$annual_income = 180000;
+$previous_loan = false;
+if (!$enrolled) {
+    $result = "Not eligible - must be an active student";
+} else {
+    if ($gpa < 2.0) {
+        $result = "Not eligible - GPA below minimum";
+    } else {
+        if ($annual_income < 100000) {
+            $loan_amount = "Full Loan";
+        } elseif ($annual_income < 250000) {
+            $loan_amount = "Partial 75%";
+        } elseif ($annual_income < 500000) {
+            $loan_amount = "Partial 50%";
+        } else {
+            $loan_amount = null;
+        }
+        if ($loan_amount) {
+            $app_type = ($previous_loan) ?
+"Renewal application" : "New application";
+            $result = "$loan_amount | $app_type";
+        }
+    }
+}
+echo "status: <strong>$result</strong>";
+?>

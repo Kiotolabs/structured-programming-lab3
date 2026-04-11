@@ -3,11 +3,11 @@
  * ICS 2371 — Lab 3: Control Structures I
  * Task 3: switch-case and match Expression [6 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     BRANICE NAFULA
+ * @student    ENE212-0088/2023
  * @lab        Lab 3 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       7TH APRIL 2026
  */
 
 // ══════════════════════════════════════════════════════════════
@@ -59,3 +59,71 @@ $status_code = 404;
 // 1. What is the key difference between switch (==) and match (===)?
 // 2. Give one example where this difference changes the output.
 // 3. When would you prefer switch over match, and why?
+<?php
+echo "<h3>Exercise A - Day of week classifier</h3>";
+$day = 1;
+switch ($day) {
+    case 1:
+        echo "Monday - Lecture day";
+        break;
+    case 2:
+        echo "Tuesday - Lecture day";
+        break;
+    case 3:
+        echo "Wednesday - Lecture day";
+        break;
+    case 4: 
+        echo "Thursday - lecture day";
+        break;
+    case 5:
+        echo "Friday - Lecture day";
+        break;
+    case 6:
+    case 7:
+        echo "Weekend";
+        break;
+    default:
+        echo "Invalid day number";
+        break;
+}
+echo "<h3>HTTP status code explainer</h3>";
+$status_code = 404;
+switch ($status_code){
+    case 200:
+        echo "200: OK";
+        break;
+    case 301:
+        echo "301: Moved permanently";
+        break;
+    case 400:
+        echo "400: Bad request";
+        break;
+    case 401:
+        echo "401: Unauthorised";
+        break;
+    case 403:
+        echo "403: Forbidden";
+        break;
+    case 404:
+        echo "404: Not found";
+        break;
+    case 500:
+        echo "500: Internal server error";
+        break;
+    default:
+        echo "Unknown status code";
+        break;
+}
+echo "<h3>Exercise C - PHP 8 match</h3>";
+$status_code = 404;
+$explanation = match ($status_code) {
+    200 => "OK",
+    301 => "Moved Permanently",
+    400 => "Bad Request",
+    403 => "Forbidden",
+    404 => "Not Found",
+    500 => "Internal Server Error",
+    default => "Unknown Status Code",
+};
+echo "status $status_code: $explanation";
+?>
