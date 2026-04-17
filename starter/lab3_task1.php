@@ -10,7 +10,7 @@
  * @date       [4rth April 2026]
  */
 
-<?php
+
 /* Exercise A — Temperature Alert System 
 */
 

@@ -13,7 +13,6 @@
  * @date       [4rth April 2026]
  */
 
-<?php
 /* Task 4 — HELB Loan Eligibility Checker */
 
 // TEST DATA SETS (Update these to test A, B, C, D, and E)

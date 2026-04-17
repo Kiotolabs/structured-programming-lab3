@@ -14,7 +14,7 @@
  * @date       [4rth April 2026]
  */
 
-<?php
+
 /* Task 2 — Grade Classification System */
 
 // TEST DATA SETS 
